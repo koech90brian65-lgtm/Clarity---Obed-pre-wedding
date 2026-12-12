@@ -344,6 +344,7 @@
           <div class="kicker">We hope you can join us</div>
           <h2 class="section-title">Kindly reply</h2>
           <p class="lead">Please let us know by 28 December 2026.</p>
+          <p class="lead">Your reply and email address will be stored securely so we can plan the gathering. Your email will receive a confirmation.</p>
           <form class="rsvp-form" id="rsvpForm">
             <label>Your name<input name="name" placeholder="Full name" required></label>
             <label>Email address<input name="email" type="email" placeholder="you@example.com" required></label>
@@ -368,18 +369,47 @@
   </footer>
 
   <script>
-    document.getElementById("rsvpForm").addEventListener("submit", function(event) {
+    // Replace this URL with your deployed Supabase Edge Function URL.
+    const RSVP_API_URL = "https://hbjzfroqklqckamcopbh.supabase.co/functions/v1/rsvp";
+    // The Supabase anon/publishable key is safe for browser use when database RLS is enabled.
+    const RSVP_PUBLIC_KEY = "sb_publishable_OVHOomQV8nt5P_xVXHWNcQ_scL2vH9Z";
+
+    document.getElementById("rsvpForm").addEventListener("submit", async function(event) {
       event.preventDefault();
-      const data = new FormData(this);
-      const name = data.get("name").trim();
-      const answer = data.get("attendance");
+      const form = this;
+      const button = form.querySelector('button[type="submit"]');
+      const response = document.getElementById("response");
+      const data = new FormData(form);
+      const guest = { name: data.get("name").trim(), email: data.get("email").trim(), attendance: data.get("attendance") };
 
-      document.getElementById("response").textContent =
-        answer === "Joyfully accepts"
-          ? `Thank you, ${name}! We’re looking forward to celebrating with you. (This sample form does not send your reply.)`
-          : `Thank you for letting us know, ${name}. (This sample form does not send your reply.)`;
+      if (RSVP_API_URL.includes("YOUR_PROJECT_REF") || RSVP_PUBLIC_KEY === "YOUR_SUPABASE_ANON_KEY") {
+        response.textContent = "Online replies are not connected yet. Please contact the couple directly.";
+        return;
+      }
 
-      this.reset();
+      button.disabled = true;
+      response.textContent = "Sending your reply…";
+      try {
+        const result = await fetch(RSVP_API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": RSVP_PUBLIC_KEY,
+            "Authorization": `Bearer ${RSVP_PUBLIC_KEY}`
+          },
+          body: JSON.stringify(guest)
+        });
+        const payload = await result.json().catch(() => ({}));
+        if (!result.ok) throw new Error(payload.error || "We could not send your reply. Please try again.");
+        response.textContent = payload.emailSent
+          ? `Thank you, ${guest.name}! Your reply is saved and a confirmation email is on its way.`
+          : `Thank you, ${guest.name}! Your reply is saved, but the confirmation email could not be sent. Please contact the couple.`;
+        form.reset();
+      } catch (error) {
+        response.textContent = error.message || "We could not send your reply. Please try again.";
+      } finally {
+        button.disabled = false;
+      }
     });
   </script>
 </body>
