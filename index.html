@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clarity  &amp; Obed  — A Celebration of Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #263b35;
+      --muted: #66766f;
+      --cream: #f8f4ee;
+      --paper: #fffdf9;
+      --sage: #dce5d9;
+      --green: #526b5c;
+      --gold: #b68a58;
+      --line: #e8e2d8;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: auto; }
+
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-family: "Playfair Display", serif;
+      font-size: 20px;
+      letter-spacing: .04em;
+    }
+
+    .nav-links { display: flex; gap: 28px; font-size: 13px; }
+    .nav-links a { text-decoration: none; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+
+    .hero {
+      position: relative;
+      min-height: 650px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(28,47,40,.22), rgba(28,47,40,.55)),
+        url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=85")
+        center 48% / cover;
+      border-radius: 3px;
+      color: white;
+    }
+
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      width: 290px;
+      height: 290px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before { top: -180px; left: -120px; }
+    .hero::after { bottom: -200px; right: -100px; }
+    .hero-content { position: relative; padding: 60px 20px; max-width: 760px; }
+
+    .eyebrow, .kicker {
+      text-transform: uppercase;
+      letter-spacing: .24em;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font: 500 clamp(54px, 9vw, 100px)/1.05 "Playfair Display", serif;
+      margin: 20px 0 16px;
+    }
+
+    .hero h1 span { font-style: italic; color: #f0d5b3; }
+    .hero .intro { font: italic 21px "Playfair Display", serif; margin: 0 0 30px; }
+
+    .date-pill {
+      display: inline-block;
+      padding: 11px 20px;
+      border: 1px solid rgba(255,255,255,.65);
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 13px 24px;
+      background: var(--paper);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: .2s;
+    }
+
+    .button:hover { background: #ead9c4; transform: translateY(-2px); }
+
+    section { padding: 100px 0; }
+    .center { text-align: center; }
+    .kicker { color: var(--gold); }
+
+    .section-title {
+      font: 500 clamp(36px, 5vw, 54px)/1.15 "Playfair Display", serif;
+      margin: 13px 0 18px;
+    }
+
+    .lead { max-width: 620px; margin: 0 auto; color: var(--muted); font-size: 15px; }
+    .flourish { color: var(--gold); font: 24px "Playfair Display", serif; margin: 20px 0; }
+
+    .details { background: var(--paper); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      margin-top: 48px;
+      border: 1px solid var(--line);
+    }
+
+    .card { background: var(--paper); text-align: center; padding: 36px 24px; }
+    .card-icon { font-size: 22px; color: var(--gold); }
+    .card h3 { font: 500 25px "Playfair Display", serif; margin: 12px 0 8px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .card .small { font-size: 12px; margin-top: 9px; }
+
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 70px;
+    }
+
+    .story-photo {
+      height: 460px;
+      background:
+        linear-gradient(180deg, transparent 65%, rgba(0,0,0,.12)),
+        url("https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1200&q=85")
+        center / cover;
+    }
+
+    .story-copy { max-width: 440px; }
+    .story-copy .lead { margin: 0; }
+    .story-copy .flourish { margin: 24px 0; }
+    .schedule { background: var(--sage); }
+
+    .timeline { max-width: 630px; margin: 48px auto 0; text-align: left; }
+
+    .item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 25px;
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(38,59,53,.16);
+    }
+
+    .item time {
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--green);
+      padding-top: 4px;
+    }
+
+    .item h3 { font: 500 23px "Playfair Display", serif; margin: 0 0 4px; }
+    .item p { margin: 0; color: #5d6b63; font-size: 14px; }
+    .rsvp { background: var(--paper); }
+
+    .rsvp-box {
+      max-width: 640px;
+      margin: auto;
+      padding: 52px;
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .rsvp-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 30px;
+      text-align: left;
+    }
+
+    .rsvp-form label { font-size: 12px; color: var(--muted); }
+
+    .rsvp-form input, .rsvp-form select {
+      width: 100%;
+      margin-top: 6px;
+      padding: 13px 12px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      font: 14px "DM Sans", sans-serif;
+      color: var(--ink);
+    }
+
+    .rsvp-form .wide, .rsvp-form button { grid-column: 1 / -1; }
+
+    .rsvp-form button {
+      border: 0;
+      background: var(--green);
+      color: white;
+      padding: 15px;
+      font: 500 12px "DM Sans", sans-serif;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .rsvp-form button:hover { background: var(--ink); }
+    #response { min-height: 24px; color: var(--green); font-size: 14px; margin: 14px 0 0; }
+
+    footer {
+      text-align: center;
+      padding: 38px 20px;
+      color: var(--muted);
+      font: italic 18px "Playfair Display", serif;
+    }
+
+    footer small {
+      display: block;
+      font: 11px "DM Sans", sans-serif;
+      letter-spacing: .1em;
+      margin-top: 10px;
+      color: #8c9189;
+    }
+
+    @media (max-width: 700px) {
+      .nav-links { gap: 13px; font-size: 11px; }
+      .nav-links a:nth-child(2) { display: none; }
+      .hero { min-height: 570px; }
+      .hero .intro { font-size: 18px; }
+      section { padding: 72px 0; }
+      .cards { grid-template-columns: 1fr; }
+      .card { padding: 26px; }
+      .story { grid-template-columns: 1fr; gap: 34px; }
+      .story-photo { height: 360px; grid-row: 2; }
+      .story-copy { max-width: none; }
+      .rsvp-box { padding: 36px 22px; }
+      .rsvp-form { grid-template-columns: 1fr; }
+      .rsvp-form .wide, .rsvp-form button { grid-column: auto; }
+      .item { grid-template-columns: 86px 1fr; gap: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="#home">A <span style="color:var(--gold)">&amp;</span> D</a>
+      <div class="nav-links">
+        <a href="#about">Our day</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#details">Details</a>
+        <a href="#rsvp">RSVP</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">Together with our families</div>
+        <h1>Clarity  <span>&amp;</span> Obed </h1>
+        <p class="intro">invite you to celebrate the beginning of forever</p>
+        <div class="date-pill"> Tuesday · 29 December 2026 · Baringo </div><br>
+        <a class="button" href="#rsvp">Kindly respond</a>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section id="about" class="center">
+      <div class="wrap">
+        <div class="kicker">A little gathering, a lot of love</div>
+        <h2 class="section-title">Before the big day</h2>
+        <p class="lead">Before we say “I do,” we’d love to share an afternoon of laughter, good food, and happy memories with the people who mean the most to us. Your presence will make our celebration complete.</p>
+        <div class="flourish">— &nbsp; with love &nbsp; —</div>
+      </div>
+    </section>
+
+    <section class="details" id="details">
+      <div class="wrap center">
+        <div class="kicker">The gathering</div>
+        <h2 class="section-title">Come celebrate with us</h2>
+        <p class="lead">A relaxed afternoon to celebrate our journey together. We can’t wait to see you.</p>
+        <div class="cards">
+          <article class="card"><div class="card-icon">♡</div><h3>When</h3><p>Tuesday, 29 December 2026</p><p class="small">2:00 in the afternoon</p></article>
+          <article class="card"><div class="card-icon">⌖</div><h3>Where</h3><p>Kapchebon Gardens</p><p class="small">Riwo, Baringo, Kenya</p></article>
+          <article class="card"><div class="card-icon">✧</div><h3>Dress</h3><p>Suit & Kitenge </p><p class="small">Soft, joyful colours welcome</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap story">
+        <div class="story-photo" role="img" aria-label="A couple celebrating together"></div>
+        <div class="story-copy">
+          <div class="kicker">Our next chapter</div>
+          <h2 class="section-title">A day made brighter by you</h2>
+          <p class="lead">From the first hello to this happy new chapter, our family and friends have been part of our story. This gathering is our way of celebrating all the love around us before the wedding day arrives.</p>
+          <div class="flourish">♡</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="schedule" id="schedule">
+      <div class="wrap center">
+        <div class="kicker">Save a little time</div>
+        <h2 class="section-title">The afternoon</h2>
+        <p class="lead">Here’s the plan for a lovely day together.</p>
+        <div class="timeline">
+          <div class="item"><time>2:00 PM</time><div><h3>Welcome &amp; refreshments</h3><p>Settle in, say hello, and enjoy a little something to drink.</p></div></div>
+          <div class="item"><time>3:00 PM</time><div><h3>Lunch &amp; toasts</h3><p>Good food, warm words, and plenty of catching up.</p></div></div>
+          <div class="item"><time>4:30 PM</time><div><h3>Music &amp; celebration</h3><p>Let’s make a few memories on the dance floor.</p></div></div>
+          <div class="item"><time>6:00 PM</time><div><h3>Sweet goodbyes</h3><p>Thank you for celebrating with us.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rsvp" id="rsvp">
+      <div class="wrap">
+        <div class="rsvp-box">
+          <div class="kicker">We hope you can join us</div>
+          <h2 class="section-title">Kindly reply</h2>
+          <p class="lead">Please let us know by 28 December 2026.</p>
+          <form class="rsvp-form" id="rsvpForm">
+            <label>Your name<input name="name" placeholder="Full name" required></label>
+            <label>Email address<input name="email" type="email" placeholder="you@example.com" required></label>
+            <label class="wide">Will you be joining us?
+              <select name="attendance" required>
+                <option value="">Please choose</option>
+                <option>Joyfully accepts</option>
+                <option>Regretfully declines</option>
+              </select>
+            </label>
+            <button type="submit">Send your reply</button>
+          </form>
+          <p id="response" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    With love, Clarity &amp; Obed
+    <small>WE CAN’T WAIT TO CELEBRATE WITH YOU</small>
+  </footer>
+
+  <script>
+    document.getElementById("rsvpForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      const data = new FormData(this);
+      const name = data.get("name").trim();
+      const answer = data.get("attendance");
+
+      document.getElementById("response").textContent =
+        answer === "Joyfully accepts"
+          ? `Thank you, ${name}! We’re looking forward to celebrating with you. (This sample form does not send your reply.)`
+          : `Thank you for letting us know, ${name}. (This sample form does not send your reply.)`;
+
+      this.reset();
+    });
+  </script>
+</body>
+</html>
